@@ -1,0 +1,1412 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+The content has been processed where security check has been disabled.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Security check has been disabled - content may contain sensitive information
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+examples/
+  swagger.json
+  swagger.yaml
+src/
+  middleware/
+    body-parser.ts
+    cors.ts
+    helmet.ts
+    index.ts
+    logger.ts
+    rate-limiter.ts
+  routes/
+    hello-world.ts
+    index.ts
+  swagger/
+    index.ts
+  utility/
+    harToSwagger.ts
+  server.ts
+.env.example
+.gitignore
+.prettierrc
+esbuild.config.js
+nodemon.json
+package.json
+README.md
+tsconfig.json
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="examples/swagger.json">
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Reverse Any Frontend API with site-to-swagger - Example Docs",
+    "version": "1.0.0",
+    "description": "Automatically generate OpenAPI (Swagger) documentation from HTTP Archive (HAR) files. Learn how at https://github.com/dougwithseismic/site-to-swagger.  This tool extracts endpoint data and responses from HAR files to produce comprehensive OpenAPI documentation for reverse hackery. It supports parsing of requests, responses, JSON body translations, and more.",
+    "contact": {
+      "name": "Dougie Silkstone",
+      "email": "doug@withseismic.com",
+      "url": "https://www.withseismic.com",
+      "x-twitter": "@dougiesilkstone"
+    }
+  },
+  "externalDocs": {
+    "description": "Site-to-Swagger GitHub Repo",
+    "url": "https://github.com/dougwithseismic/site-to-swagger"
+  },
+  "servers": [
+    {
+      "url": "http://example.com"
+    }
+  ],
+  "paths": {
+    "/api/users": {
+      "post": {
+        "parameters": [
+          {
+            "name": "create",
+            "in": "query",
+            "required": true,
+            "example": "true",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "example": "application/json",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "User-Agent",
+            "in": "header",
+            "required": true,
+            "example": "Mozilla/5.0",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created: {\"id\":\"12345\",\"name\":\"John Doe\",\"email\":\"john.doe@example.com\"}",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": "{\"id\":\"12345\",\"name\":\"John Doe\",\"email\":\"john.doe@example.com\"}"
+              }
+            }
+          }
+        },
+        "summary": "http://example.com/api/users?create=true",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": "{\"name\":\"John Doe\",\"email\":\"john.doe@example.com\"}"
+            }
+          }
+        },
+        "tags": [
+          "users"
+        ]
+      }
+    },
+    "/api/users/{usersId}": {
+      "put": {
+        "parameters": [
+          {
+            "name": "usersId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "default": "12345"
+            }
+          },
+          {
+            "name": "update",
+            "in": "query",
+            "required": true,
+            "example": "name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "example": "application/json",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "example": "Bearer token12345",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK: {\"id\":\"12345\",\"name\":\"Jane Doe\",\"email\":\"jane.doe@example.com\"}",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": "{\"id\":\"12345\",\"name\":\"Jane Doe\",\"email\":\"jane.doe@example.com\"}"
+              }
+            }
+          }
+        },
+        "summary": "http://example.com/api/users/12345?update=name",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": "{\"name\":\"Jane Doe\",\"email\":\"jane.doe@example.com\"}"
+            }
+          }
+        },
+        "tags": [
+          "users"
+        ]
+      }
+    },
+    "/api/products": {
+      "post": {
+        "parameters": [
+          {
+            "name": "create",
+            "in": "query",
+            "required": true,
+            "example": "true",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "example": "application/json",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created: {\"productId\":\"98765\",\"productName\":\"New Product\",\"description\":\"This is a new product\",\"price\":19.99}",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": "{\"productId\":\"98765\",\"productName\":\"New Product\",\"description\":\"This is a new product\",\"price\":19.99}"
+              }
+            }
+          }
+        },
+        "summary": "http://example.com/api/products?create=true",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": "{\"productName\":\"New Product\",\"description\":\"This is a new product\",\"price\":19.99}"
+            }
+          }
+        },
+        "tags": [
+          "products"
+        ]
+      }
+    },
+    "/api/products/{productsId}": {
+      "put": {
+        "parameters": [
+          {
+            "name": "productsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "default": "98765"
+            }
+          },
+          {
+            "name": "update",
+            "in": "query",
+            "required": true,
+            "example": "price",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Content-Type",
+            "in": "header",
+            "required": true,
+            "example": "application/json",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK: {\"productId\":\"98765\",\"productName\":\"New Product\",\"description\":\"This is a new product\",\"price\":24.99}",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": "{\"productId\":\"98765\",\"productName\":\"New Product\",\"description\":\"This is a new product\",\"price\":24.99}"
+              }
+            }
+          }
+        },
+        "summary": "http://example.com/api/products/98765?update=price",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": "{\"price\":24.99}"
+            }
+          }
+        },
+        "tags": [
+          "products"
+        ]
+      }
+    }
+  }
+}
+</file>
+
+<file path="examples/swagger.yaml">
+"openapi: 3.0.0\ninfo:\n  title: Reverse Any Frontend API with site-to-swagger - Example Docs\n  version: 1.0.0\n  description: >-\n    Automatically generate OpenAPI (Swagger) documentation from HTTP Archive\n    (HAR) files. Learn how at\n    https://github.com/dougwithseismic/site-to-swagger.  This tool extracts\n    endpoint data and responses from HAR files to produce comprehensive OpenAPI\n    documentation for reverse hackery. It supports parsing of requests,\n    responses, JSON body translations, and more.\n  contact:\n    name: Dougie Silkstone\n    email: doug@withseismic.com\n    url: https://www.withseismic.com\n    x-twitter: '@dougiesilkstone'\nexternalDocs:\n  description: Site-to-Swagger GitHub Repo\n  url: https://github.com/dougwithseismic/site-to-swagger\nservers:\n  - url: http://example.com\npaths:\n  /api/users:\n    post:\n      parameters:\n        - name: create\n          in: query\n          required: true\n          example: 'true'\n          schema:\n            type: string\n        - name: Content-Type\n          in: header\n          required: true\n          example: application/json\n          schema:\n            type: string\n        - name: User-Agent\n          in: header\n          required: true\n          example: Mozilla/5.0\n          schema:\n            type: string\n      responses:\n        '201':\n          description: >-\n            Created: {\"id\":\"12345\",\"name\":\"John\n            Doe\",\"email\":\"john.doe@example.com\"}\n          content:\n            application/json:\n              schema:\n                type: object\n              example: '{\"id\":\"12345\",\"name\":\"John Doe\",\"email\":\"john.doe@example.com\"}'\n      summary: http://example.com/api/users?create=true\n      requestBody:\n        content:\n          application/json:\n            schema:\n              type: object\n            example: '{\"name\":\"John Doe\",\"email\":\"john.doe@example.com\"}'\n      tags:\n        - users\n  /api/users/{usersId}:\n    put:\n      parameters:\n        - name: usersId\n          in: path\n          required: true\n          schema:\n            type: integer\n            default: '12345'\n        - name: update\n          in: query\n          required: true\n          example: name\n          schema:\n            type: string\n        - name: Content-Type\n          in: header\n          required: true\n          example: application/json\n          schema:\n            type: string\n        - name: Authorization\n          in: header\n          required: true\n          example: Bearer token12345\n          schema:\n            type: string\n      responses:\n        '200':\n          description: 'OK: {\"id\":\"12345\",\"name\":\"Jane Doe\",\"email\":\"jane.doe@example.com\"}'\n          content:\n            application/json:\n              schema:\n                type: object\n              example: '{\"id\":\"12345\",\"name\":\"Jane Doe\",\"email\":\"jane.doe@example.com\"}'\n      summary: http://example.com/api/users/12345?update=name\n      requestBody:\n        content:\n          application/json:\n            schema:\n              type: object\n            example: '{\"name\":\"Jane Doe\",\"email\":\"jane.doe@example.com\"}'\n      tags:\n        - users\n  /api/products:\n    post:\n      parameters:\n        - name: create\n          in: query\n          required: true\n          example: 'true'\n          schema:\n            type: string\n        - name: Content-Type\n          in: header\n          required: true\n          example: application/json\n          schema:\n            type: string\n      responses:\n        '201':\n          description: >-\n            Created: {\"productId\":\"98765\",\"productName\":\"New\n            Product\",\"description\":\"This is a new product\",\"price\":19.99}\n          content:\n            application/json:\n              schema:\n                type: object\n              example: >-\n                {\"productId\":\"98765\",\"productName\":\"New\n                Product\",\"description\":\"This is a new product\",\"price\":19.99}\n      summary: http://example.com/api/products?create=true\n      requestBody:\n        content:\n          application/json:\n            schema:\n              type: object\n            example: >-\n              {\"productName\":\"New Product\",\"description\":\"This is a new\n              product\",\"price\":19.99}\n      tags:\n        - products\n  /api/products/{productsId}:\n    put:\n      parameters:\n        - name: productsId\n          in: path\n          required: true\n          schema:\n            type: integer\n            default: '98765'\n        - name: update\n          in: query\n          required: true\n          example: price\n          schema:\n            type: string\n        - name: Content-Type\n          in: header\n          required: true\n          example: application/json\n          schema:\n            type: string\n      responses:\n        '200':\n          description: >-\n            OK: {\"productId\":\"98765\",\"productName\":\"New\n            Product\",\"description\":\"This is a new product\",\"price\":24.99}\n          content:\n            application/json:\n              schema:\n                type: object\n              example: >-\n                {\"productId\":\"98765\",\"productName\":\"New\n                Product\",\"description\":\"This is a new product\",\"price\":24.99}\n      summary: http://example.com/api/products/98765?update=price\n      requestBody:\n        content:\n          application/json:\n            schema:\n              type: object\n            example: '{\"price\":24.99}'\n      tags:\n        - products\n"
+</file>
+
+<file path="src/middleware/body-parser.ts">
+import bodyParser from 'body-parser'
+
+export const jsonMiddleware = bodyParser.json()
+export const urlencodedMiddleware = bodyParser.urlencoded({ extended: true })
+</file>
+
+<file path="src/middleware/cors.ts">
+import cors from 'cors'
+
+const corsMiddleware = cors()
+
+export default corsMiddleware
+</file>
+
+<file path="src/middleware/helmet.ts">
+import helmet from 'helmet'
+
+const helmetMiddleware = helmet()
+
+export default helmetMiddleware
+</file>
+
+<file path="src/middleware/index.ts">
+// middleware/index.ts
+import cors from 'cors'
+import bodyParser from 'body-parser'
+import helmet from 'helmet'
+import logger, { requestLogger, exceptionLogger } from './logger'
+import rateLimiter from './rate-limiter'
+
+export default [cors(), bodyParser.json(), bodyParser.urlencoded({ extended: true }), helmet(), requestLogger, exceptionLogger, rateLimiter]
+</file>
+
+<file path="src/middleware/logger.ts">
+import { createLogger, format, transports } from 'winston'
+import express from 'express'
+
+const { combine, timestamp, printf } = format
+
+interface LogFormat {
+    level: string
+    message: string
+    timestamp?: string
+}
+
+// Define log format
+const logFormat = printf(({ level, message, timestamp }: LogFormat) => {
+    return `[${timestamp}] ${level}: ${message}`
+})
+
+// Create a logger instance
+const logger = createLogger({
+    level: 'info', // Set the logging level (e.g., 'info', 'debug', 'error')
+    format: combine(
+        timestamp(), // Add timestamp to logs
+        format.colorize(), // Add colors to logs
+        logFormat
+    ),
+    transports: [
+        new transports.Console(), // Output logs to console
+        new transports.File({ filename: 'logs/error.log', level: 'error' }), // Save error logs to a file
+    ],
+})
+
+// Middleware to log incoming requests
+export function requestLogger(
+    req: express.Request,
+    res: express.Response,
+    next: express.NextFunction
+) {
+    logger.info(`${req.method} ${req.url}`)
+    next()
+}
+
+// Middleware to handle uncaught exceptions
+export function exceptionLogger(
+    err: Error,
+    req: express.Request,
+    res: express.Response,
+    next: express.NextFunction
+) {
+    logger.error(err.stack)
+    res.status(500).send('Something broke!')
+}
+
+export default logger
+</file>
+
+<file path="src/middleware/rate-limiter.ts">
+import express from 'express'
+import rateLimit from 'express-rate-limit'
+
+// Apply rate limiting middleware
+const rateLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    max: 900, // Maximum number of requests allowed per windowMs
+})
+
+export default rateLimiter
+</file>
+
+<file path="src/routes/hello-world.ts">
+/**
+ * @swagger
+ * paths:
+ *   /api/hello-world:
+ *     get:
+ *       description: Returns a simple message
+ *       responses:
+ *         200:
+ *           description: A simple message
+ *           content:
+ *             text/plain:
+ *               schema:
+ *                 type: string
+ */
+
+import { Router } from 'express'
+
+const router = Router()
+
+router.get('/hello-world', (req, res) => {
+    res.send('Hello, World!')
+})
+
+export default router
+</file>
+
+<file path="src/routes/index.ts">
+// routes/index.ts
+import express from 'express'
+import helloWorldRoutes from './hello-world'
+
+const router = express.Router()
+
+router.use('/api', [helloWorldRoutes])
+
+export default router
+</file>
+
+<file path="src/swagger/index.ts">
+import swaggerJsdoc from 'swagger-jsdoc'
+import fs from 'fs'
+// Initialize swagger-jsdoc -> returns validated swagger spec in json format
+const swaggerDocument = JSON.parse(fs.readFileSync('./examples/swagger.json', 'utf-8'))
+
+const swaggerDocs = swaggerJsdoc({
+    swaggerDefinition: swaggerDocument,
+    apis: ['./src/routes/*.ts']
+
+})
+
+export default swaggerDocs
+</file>
+
+<file path="src/utility/harToSwagger.ts">
+import SwaggerParser from '@apidevtools/swagger-parser'
+import logger from '@/middleware/logger'
+import fs from 'fs'
+import yaml from 'js-yaml'
+
+// Base JSON types
+type JsonValue = string | number | boolean | null | JsonObject | JsonArray
+type JsonObject = { [key: string]: JsonValue }
+type JsonArray = JsonValue[]
+
+// JSON Schema
+type JsonSchema = {
+    type: 'string' | 'number' | 'integer' | 'boolean' | 'object' | 'array' | 'null'
+    items?: JsonSchema
+    properties?: Record<string, JsonSchema>
+}
+
+type Paths = {
+    [path: string]: {
+        [method: string]: {
+            parameters: any[]
+            requestBody?: any
+            responses: any
+            summary?: string
+            description?: string
+            tags?: string[]
+        }
+    }
+}
+type Entry = {
+    request: {
+        url: string
+        method: Method
+        queryString?: Array<{ name: string; value: string }>
+        headers?: Array<{ name: string; value: string }>
+        postData?: {
+            mimeType: string
+            text: string
+        }
+    }
+    response: {
+        content: {
+            mimeType: string
+            text?: string
+        }
+        status: number
+    }
+}
+
+type HARContent = {
+    log: {
+        entries: Entry[]
+    }
+}
+
+type ParameterLocation = 'path' | 'query' | 'header'
+
+enum Method {
+    GET = 'get',
+    POST = 'post',
+    PUT = 'put',
+    DELETE = 'delete',
+    PATCH = 'patch',
+    OPTIONS = 'options',
+    HEAD = 'head',
+}
+
+const UUID_REGEX = /[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}/
+
+// Split the logic of detecting the segment type from the main function.
+
+function loadHarFile(filePath: string): any {
+    try {
+        const harContent = JSON.parse(fs.readFileSync(filePath, 'utf8'))
+        return harContent
+    } catch (error) {
+        logger.error(`Error parsing HAR file: ${error}`)
+        throw new Error(`Error parsing HAR file: ${error}`)
+    }
+}
+
+async function parseHARtoSwagger(filePaths: string[] | string): Promise<any> {
+    if (typeof filePaths === 'string') {
+        filePaths = [filePaths]
+    }
+
+    const paths: Paths = {}
+    const servers: Array<{ url: string }> = []
+
+    for (const filePath of filePaths) {
+        const harContent: HARContent = loadHarFile(filePath)
+        const { entries } = harContent.log
+
+        for (const entry of entries) {
+            const { request, response } = entry
+            const url = new URL(request.url)
+            let path = url.pathname
+
+            addServerIfNotExists(servers, `${url.protocol}//${url.host}`)
+
+            if (response.content.mimeType !== 'application/json') continue // Skip if not a JSON response.
+
+            addPathIfNotExists(paths, path)
+
+            const method = request.method.toLowerCase() as Method
+
+            const existingMethod = paths[path][method]
+            if (!existingMethod) {
+                paths[path][method] = {
+                    parameters: [],
+                    responses: {},
+                    summary: url.href,
+                    // description: url.href,
+                }
+            }
+
+            const queryParamPath = convertToQueryParams(path, paths[path][method].parameters) // Convert path segments to query parameters like /api/user/1234 to /api/user/:userId
+
+            path = swapOriginalPathForDynamic(queryParamPath, path, paths)
+
+            handleQueryParams(paths, path, method, request.queryString)
+            handleHeaders(paths, path, method, request.headers)
+            handleRequestBody(paths, path, method, request.postData)
+            handleResponseBody(paths, path, method, response)
+        }
+    }
+
+    assignTagsToPaths(paths)
+
+    const report = generateReport(paths)
+    logger.info(`API Report: ${JSON.stringify(report, null, 2)}`)
+
+    const swaggerJSON = createSwaggerDocs(paths, servers)
+    const swaggerYAML = yaml.dump(swaggerJSON)
+
+    return [
+        {
+            name: 'swagger.json',
+            content: swaggerJSON,
+        },
+        {
+            name: 'swagger.yaml',
+            content: swaggerYAML,
+        },
+    ]
+}
+
+function addServerIfNotExists(servers: Array<{ url: string }>, url: string): void {
+    if (!servers.some((s) => s.url === url)) {
+        servers.push({ url })
+    }
+}
+
+function addPathIfNotExists(paths: Paths, path: string): void {
+    if (!paths[path]) {
+        paths[path] = {}
+    }
+}
+
+function swapOriginalPathForDynamic(queryParamPath: string, path: string, paths: Paths): string {
+    if (queryParamPath !== path) {
+        paths[queryParamPath] = paths[path]
+        delete paths[path]
+        return queryParamPath
+    }
+    return path
+}
+
+function handleQueryParams(
+    paths: Paths,
+    path: string,
+    method: Method,
+    queryParams?: Array<{ name: string; value: string }>
+): void {
+    if (!queryParams) return
+
+    for (const { name, value } of queryParams) {
+        paths[path][method].parameters.push({
+            name: name,
+            in: 'query' as ParameterLocation,
+            required: true,
+            example: value,
+            schema: { type: 'string' },
+        })
+    }
+}
+
+function handleHeaders(
+    paths: Paths,
+    path: string,
+    method: Method,
+    headers?: Array<{ name: string; value: string }>
+): void {
+    if (!headers) return
+
+    for (const { name, value } of headers) {
+        if (['host', 'content-length'].includes(name.toLowerCase())) continue
+
+        paths[path][method].parameters.push({
+            name: name,
+            in: 'header' as ParameterLocation,
+            required: true,
+            example: value,
+            schema: { type: 'string' },
+        })
+    }
+}
+
+function handleRequestBody(
+    paths: Paths,
+    path: string,
+    method: Method,
+    postData?: { mimeType: string; text: string }
+): void {
+    if (!postData) return
+
+    paths[path][method].requestBody = {
+        content: {
+            [postData.mimeType]: {
+                schema: { type: 'object' }, // You might need a more complex method to infer the schema.
+                example: postData.text,
+            },
+        },
+    }
+}
+
+function createResponseDescription(response: {
+    content: { mimeType: string; text?: string }
+    status: number
+}): string {
+    const { content, status } = response
+    const { mimeType, text } = content
+
+    switch (status) {
+        case 200:
+            return `OK: ${text}`
+        case 201:
+            return `Created: ${text}`
+        case 204:
+            return `No Content: ${text}`
+        case 400:
+            return `Bad Request: ${text}`
+        case 401:
+            return `Unauthorized: ${text}`
+        case 403:
+            return `Forbidden: ${text}`
+        case 404:
+            return `Not Found: ${text}`
+        case 500:
+            return `Internal Server Error: ${text}`
+
+        default:
+            return `Status ${status}: ${text}`
+    }
+}
+
+function handleResponseBody(
+    paths: Paths,
+    path: string,
+    method: Method,
+    response: { content: { mimeType: string; text?: string }; status: number }
+): void {
+    const responseContent = {
+        description: createResponseDescription(response),
+        content: {
+            [response.content.mimeType]: {
+                schema: { type: 'object' }, // Again, you might need a better way to infer the schema.
+                example: response.content.text,
+            },
+        },
+    }
+    paths[path][method].responses[response.status] = responseContent
+}
+
+function convertToQueryParams(path: string, existingParams: any[]): string {
+    const segments = path.split('/')
+    for (let i = 0; i < segments.length; i++) {
+        const segment = segments[i]
+        const { type, value } = detectSegmentType(segment)
+
+        if (type !== 'none') {
+            const paramName = i > 0 ? segments[i - 1] + 'Id' : 'param' + i
+            segments[i] = `{${paramName}}`
+
+            const paramType = type === 'uuid' ? 'string' : type
+
+            if (!hasParameter(existingParams, paramName, 'path')) {
+                existingParams.push({
+                    name: paramName,
+                    in: 'path',
+                    required: true,
+                    schema: { type: paramType, default: value },
+                })
+            }
+        }
+    }
+
+    return segments.join('/')
+}
+
+function detectSegmentType(segment: string): {
+    type: 'uuid' | 'integer' | 'float' | 'none'
+    value: string
+} {
+    if (UUID_REGEX.test(segment)) {
+        return { type: 'uuid', value: segment }
+    } else if (/^\d+$/.test(segment)) {
+        return { type: 'integer', value: segment }
+    } else if (/^\d+(\.\d+)?$/.test(segment)) {
+        return { type: 'float', value: segment }
+    }
+    return { type: 'none', value: segment }
+}
+
+function assignTagsToPaths(paths: Paths): void {
+    const mostCommonSegment = getMostCommonSegment(paths)
+
+    for (const path in paths) {
+        for (const method in paths[path]) {
+            const tags = extractTagsFromPath(path, paths, mostCommonSegment)
+            paths[path][method].tags = tags
+        }
+    }
+}
+
+function extractTagsFromPath(path: string, paths: Paths, mostCommonSegment: string) {
+    const DEFAULT_TAG_NAME = 'Misc'
+    const segments = path.split('/').filter(Boolean)
+
+    let tagIndex = segments.indexOf(mostCommonSegment) + 1
+    let tag = segments[tagIndex] || DEFAULT_TAG_NAME
+
+    return [tag]
+}
+
+function getMostCommonSegment(paths: any): string {
+    const segmentCounts: Record<string, number> = {}
+
+    for (const path in paths) {
+        const segments = path.split('/').filter(Boolean)
+
+        for (const segment of segments) {
+            if (segmentCounts[segment]) {
+                segmentCounts[segment]++
+            } else {
+                segmentCounts[segment] = 1
+            }
+        }
+    }
+
+    let mostCommonSegment = ''
+    let maxCount = 0
+
+    for (const segment in segmentCounts) {
+        if (segmentCounts[segment] > maxCount) {
+            mostCommonSegment = segment
+            maxCount = segmentCounts[segment]
+        }
+    }
+
+    return mostCommonSegment
+}
+
+/**
+ * Generates a JSON schema for the given JSON value.
+ * @param jsonObj The JSON value to generate a schema for.
+ * @returns The generated JSON schema.
+ */
+function generateJsonSchema(jsonObj: JsonValue): JsonSchema {
+    switch (typeof jsonObj) {
+        case 'number':
+            if (Number.isInteger(jsonObj)) {
+                return { type: 'integer' }
+            } else {
+                return { type: 'number' }
+            }
+
+        case 'string':
+            return { type: 'string' }
+
+        case 'boolean':
+            return { type: 'boolean' }
+
+        case 'object':
+            // Null check
+            if (jsonObj === null) {
+                // console.warn('Value is null. Treating as string for OpenAPI compatibility.')
+                return { type: 'string' } // Consider null as string for OpenAPI compatibility
+            }
+
+            // Array check
+            if (Array.isArray(jsonObj)) {
+                return generateArraySchema(jsonObj)
+            }
+
+            // Regular objects
+            return generateObjectSchema(jsonObj)
+
+        default:
+            console.error('Unrecognized value:', jsonObj)
+            return { type: 'string' } // Default to string for unrecognized types.
+    }
+}
+
+/**
+ * Generates a JSON schema for an array.
+ * @param jsonArr The array to generate a schema for.
+ * @returns The generated JSON schema.
+ */
+function generateArraySchema(jsonArr: JsonArray): JsonSchema {
+    if (!jsonArr.length) {
+        return {
+            type: 'array',
+            items: { type: 'string' }, // Default to string type when no items to infer from.
+        }
+    }
+
+    const itemSchemas = jsonArr.map(generateJsonSchema)
+
+    // You can add logic here to merge or handle heterogeneous arrays.
+    // For simplicity, we're just taking the first item's schema.
+    return {
+        type: 'array',
+        items: itemSchemas[0],
+    }
+}
+
+/**
+ * Generates a JSON schema for an object.
+ * @param jsonObj The object to generate a schema for.
+ * @returns The generated JSON schema.
+ */
+function generateObjectSchema(jsonObj: JsonObject): JsonSchema {
+    const properties: Record<string, JsonSchema> = {}
+    for (const key in jsonObj) {
+        if (jsonObj.hasOwnProperty(key)) {
+            properties[key] = generateJsonSchema(jsonObj[key])
+        }
+    }
+
+    return {
+        type: 'object',
+        properties,
+    }
+}
+
+function hasParameter(
+    params: { name: string; in: string }[],
+    name: string,
+    location: string
+): boolean {
+    return params.some((param) => param.name === name && param.in === location)
+}
+
+function generateReport(paths: any) {
+    const totalEndpoints = Object.keys(paths).length
+    const methods: Record<string, number> = {}
+    const responseCodes: Record<string, number> = {}
+
+    for (const path in paths) {
+        for (const method in paths[path]) {
+            methods[method] = (methods[method] || 0) + 1
+
+            for (const code in paths[path][method].responses) {
+                responseCodes[code] = (responseCodes[code] || 0) + 1
+            }
+        }
+    }
+
+    return {
+        totalEndpoints,
+        methods,
+        responseCodes,
+    }
+}
+
+async function validateSwagger(swagger: any) {
+    try {
+        const parser = new SwaggerParser()
+        await parser.validate(swagger)
+        console.log('Swagger is valid!')
+    } catch (err) {
+        console.error('Invalid Swagger:', err)
+    }
+}
+
+function createSwaggerDocs(paths: Paths, servers: Array<{ url: string }>): object {
+    return {
+        openapi: '3.0.0',
+        info: {
+            title: 'Reverse Any Frontend API with site-to-swagger - Example Docs',
+            version: '1.0.0',
+            description:
+                'Automatically generate OpenAPI (Swagger) documentation from HTTP Archive (HAR) files. Learn how at https://github.com/dougwithseismic/site-to-swagger.  This tool extracts endpoint data and responses from HAR files to produce comprehensive OpenAPI documentation for reverse hackery. It supports parsing of requests, responses, JSON body translations, and more.',
+            contact: {
+                name: 'Dougie Silkstone',
+                email: 'doug@withseismic.com',
+                url: 'https://www.withseismic.com',
+                'x-twitter': '@dougiesilkstone',
+            },
+        },
+        externalDocs: {
+            description: 'Site-to-Swagger GitHub Repo',
+            url: 'https://github.com/dougwithseismic/site-to-swagger',
+        },
+        servers: servers,
+
+        paths: paths,
+    }
+}
+
+export default parseHARtoSwagger
+</file>
+
+<file path="src/server.ts">
+// server.ts
+import express, { Request, Response, NextFunction } from 'express'
+import swaggerUi from 'swagger-ui-express'
+import fs from 'fs'
+import dotenv from 'dotenv'
+dotenv.config()
+
+import middleware from '@/middleware'
+import routes from '@/routes'
+import swaggerDocs from '@/swagger'
+import logger from '@/middleware/logger'
+import parseHARtoSwagger from './utility/harToSwagger'
+
+const app = express()
+const port = process.env.PORT || 5678
+
+app.use(middleware)
+app.use(routes)
+
+app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
+    console.error(err.stack)
+    res.status(500).send({ error: 'Something went wrong.' })
+})
+
+app.get('/', (req: Request, res: Response) => {
+    res.send('Hello from Express with Winston logging and Swagger documentation!')
+})
+
+app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
+    res.status(500).send('Internal Server Error')
+})
+
+app.listen(port, async () => {
+    const EXAMPLE_PATH = './examples/example.har'
+
+    try {
+        const swagger = await parseHARtoSwagger(EXAMPLE_PATH) // Can also pass in an array of paths.
+
+        for (const docType of swagger) {
+            const { name, content } = docType
+            fs.writeFileSync(`./examples/${name}`, JSON.stringify(content, null, 2))
+        }
+
+        logger.info('Swagger documentation generated from HAR file')
+        logger.info(`Docs available at http://localhost:${port}/docs`)
+
+        app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocs))
+    } catch (error) {
+        logger.error(`Error generating Swagger documentation: ${error}`)
+    }
+})
+</file>
+
+<file path=".env.example">
+REDIS_HOST=
+REDIS_PORT=
+REDIS_URL=
+REDIS_PASSWORD=
+REDIS_USER=
+</file>
+
+<file path=".gitignore">
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependency directories
+node_modules/
+
+# Build artifacts
+dist/
+build/
+
+# Configuration files
+.env
+
+# IDEs and editors
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Test-related files
+coverage/
+*.spec.*
+
+# Node-related files
+.node_env
+.node_repl_history
+
+# yarn-related files
+yarn.lock
+
+# Swagger files
+*.swagger.json
+
+# Typescript files
+*.js.map
+.vercel
+
+
+# HAR files because they're massive.
+*.har
+</file>
+
+<file path=".prettierrc">
+{
+    "printWidth": 100,
+    "singleQuote": true,
+    "trailingComma": "es5",
+    "jsxBracketSameLine": false,
+    "semi": false,
+    "tabWidth": 4,
+    "useTabs": false
+  }
+</file>
+
+<file path="esbuild.config.js">
+const esbuild = require('esbuild');
+
+async function build() {
+    // Common configurations
+    const commonConfig = {
+        bundle: true,
+        outbase: 'src',
+    };
+
+    try {
+        // Build the main application for Node.js
+        await esbuild.build({
+            ...commonConfig,
+            entryPoints: ['src/server.ts'],
+            platform: 'node',
+            outdir: 'dist',
+        });
+
+    } catch (error) {
+        console.error("An error occurred during the build process:", error);
+        process.exit(1);
+    }
+}
+
+build();
+</file>
+
+<file path="nodemon.json">
+{
+    "watch": ["./src"],
+    "ext": "ts",
+    "exec": "ts-node -r tsconfig-paths/register ./src/server.ts"
+  }
+</file>
+
+<file path="package.json">
+{
+    "name": "express-be-ts-server-2023-template",
+    "version": "1.0.0",
+    "main": "index.js",
+    "license": "MIT",
+    "scripts": {
+        "build": "node esbuild.config.js",
+        "start:server": "node dist/server.js",
+        "dev:build": "nodemon --watch src --exec npm run build",
+        "dev:server": "nodemon dist/server.js",
+        "dev": "concurrently \"npm run dev:build\" \"npm run dev:server\"",
+        "format": "prettier --write \"src/**/*.ts\""
+    },
+    "devDependencies": {
+        "@types/cors": "^2.8.13",
+        "@types/express": "^4.17.17",
+        "@types/js-yaml": "^4.0.5",
+        "@types/swagger-jsdoc": "^6.0.1",
+        "@types/swagger-ui-express": "^4.1.3",
+        "concurrently": "^8.2.0",
+        "esbuild": "^0.18.16",
+        "express": "^4.18.2",
+        "node-fetch": "^3.3.2",
+        "nodemon": "^2.0.20",
+        "prettier": "^2.8.4",
+        "ts-alias": "^0.0.7",
+        "ts-node": "^10.9.1",
+        "tsconfig-paths": "^4.2.0",
+        "typescript": "^4.9.5"
+    },
+    "dependencies": {
+        "@apidevtools/swagger-parser": "^10.1.0",
+        "axios": "^1.4.0",
+        "body-parser": "^1.20.1",
+        "bullmq": "^3.15.6",
+        "cors": "^2.8.5",
+        "dotenv": "^16.1.4",
+        "express-rate-limit": "^6.7.0",
+        "helmet": "^6.0.1",
+        "js-yaml": "^4.1.0",
+        "swagger-jsdoc": "^6.2.8",
+        "swagger-ui-express": "^4.6.1",
+        "winston": "^3.8.2"
+    }
+}
+</file>
+
+<file path="README.md">
+# site-to-swagger - Reverse any frontend into Swagger Docs
+
+## What is this?
+
+If you're like me and enjoy poking around the network tab of your browser, you've probably noticed that most modern web applications communicate with their backend via HTTP requests. These requests are often made to RESTful endpoints, which are typically well-documented and easy to understand.
+
+However, there are times when you may need to reverse engineer a frontend application to understand its API. This is where site-to-swagger comes in handy. It's a tool that can transform HTTP Archive (HAR) files into OpenAPI (formerly known as Swagger) documentation. By analyzing HAR files, it systematically extracts endpoint data and responses to generate comprehensive OpenAPI documentation.
+
+## 🛠 Installation
+
+Ensure the following prerequisites are installed:
+
+- Node.js
+- NPM
+
+To get started, install the required packages using:
+
+```bash
+npm install
+```
+
+## 🚀 How To - Coming Soon
+
+tldr: Open Browser with devtools.
+
+1. Open the Network tab in the DevTools
+2. Record your network activity by clicking the Record button or pressing Ctrl + E.
+3. Perform the actions that you want to record.
+4. Download the HAR file
+5. Replace the HAR file in `./examples` folder. (Rename as example.har or edit `src/server.ts` to point to your file)
+6. Run `npm start`
+7. Open `http://localhost:5678/docs` in your browser or check `examples/example.json` and `examples/example.yaml` for the generated swagger files.
+8. BONUS CONTENT - GENERATE CLIENTS AND SERVERS WITH `https://editor-next.swagger.io/`
+Paste the contents of `examples/example.yaml` into the editor and generate clients and servers for your favorite language
+
+## 📖 How It Works
+
+1. **Load HAR Content**:
+    - Reads the HAR file and converts its content into a JSON format.
+2. **Information Extraction**:
+    - Iterates over each HTTP request/response entry in the HAR file.
+    - Analyzes request specifics such as URL, method, query parameters, headers, and body.
+    - Processes responses labeled with a `content-type` of `application/json`.
+3. **OpenAPI/Swagger Generation**:
+    - Transforms the gathered information into the OpenAPI format, detailing paths, methods, parameters, and responses.
+    - Translates JSON bodies from both requests and responses into JSON Schema.
+4. **Reporting**:
+    - Constructs a summary report detailing insights into endpoints, utilized methods, and available response codes.
+5. **Resulting Output**:
+    - Outputs the constructed Swagger documentation in a consumable JSON format. And YAML. And makes Swagger docs available at `http://localhost:5678/docs`.
+
+    ![editor-next.swagger.io](/image.png)
+
+## 💡 Features
+
+1. **Supports Multiple HAR Files**:
+    - The tool can process multiple HAR files at once, combining the results into a single OpenAPI document.
+2. **Supports Multiple HTTP Methods**:
+    - The tool supports all HTTP methods, including `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, and `OPTIONS`.
+3. **Supports Multiple Query Parameters**:
+    - The tool supports multiple query parameters, including those with the same name.
+4. **Tags by Path**:
+    - The tool tags each endpoint by its path, grouping similar endpoints together. It intelligently ignores common path parameters like `/api/v1/*` to make more accurate tags.
+5. **Automatically creates dynamic path parameters**:
+    - The tool automatically creates path parameters for each unique path parameter found in the HAR file by detecting UUIDs, IDs, and other common path parameters. e.g. `/api/v1/users/{userId}`.
+6. **Serves Swagger Documentation**:
+    - The tool serves the generated Swagger documentation at `http://localhost:5678/docs` for easy consumption.
+
+## 📌 Notes
+
+- Responses are processed only if tagged with a `content-type` of `application/json`.
+- If a parameter or header is identified in a request, the tool assumes its necessity for that specific request method.
+- During the JSON Schema generation process, array-first items are utilized as references, and `null` values are treated as string types to ensure OpenAPI compatibility.
+</file>
+
+<file path="tsconfig.json">
+{
+    "compilerOptions": {
+      /* Visit https://aka.ms/tsconfig to read more about this file */
+  
+      /* Projects */
+      // "incremental": true,                              /* Save .tsbuildinfo files to allow for incremental compilation of projects. */
+      // "composite": true,                                /* Enable constraints that allow a TypeScript project to be used with project references. */
+      // "tsBuildInfoFile": "./.tsbuildinfo",              /* Specify the path to .tsbuildinfo incremental compilation file. */
+      // "disableSourceOfProjectReferenceRedirect": true,  /* Disable preferring source files instead of declaration files when referencing composite projects. */
+      // "disableSolutionSearching": true,                 /* Opt a project out of multi-project reference checking when editing. */
+      // "disableReferencedProjectLoad": true,             /* Reduce the number of projects loaded automatically by TypeScript. */
+  
+      /* Language and Environment */
+      "target": "es2016" /* Set the JavaScript language version for emitted JavaScript and include compatible library declarations. */,
+      // "lib": [],                                        /* Specify a set of bundled library declaration files that describe the target runtime environment. */
+      // "jsx": "preserve",                                /* Specify what JSX code is generated. */
+      // "experimentalDecorators": true,                   /* Enable experimental support for TC39 stage 2 draft decorators. */
+      // "emitDecoratorMetadata": true,                    /* Emit design-type metadata for decorated declarations in source files. */
+      // "jsxFactory": "",                                 /* Specify the JSX factory function used when targeting React JSX emit, e.g. 'React.createElement' or 'h'. */
+      // "jsxFragmentFactory": "",                         /* Specify the JSX Fragment reference used for fragments when targeting React JSX emit e.g. 'React.Fragment' or 'Fragment'. */
+      // "jsxImportSource": "",                            /* Specify module specifier used to import the JSX factory functions when using 'jsx: react-jsx*'. */
+      // "reactNamespace": "",                             /* Specify the object invoked for 'createElement'. This only applies when targeting 'react' JSX emit. */
+      // "noLib": true,                                    /* Disable including any library files, including the default lib.d.ts. */
+      // "useDefineForClassFields": true,                  /* Emit ECMAScript-standard-compliant class fields. */
+      // "moduleDetection": "auto",                        /* Control what method is used to detect module-format JS files. */
+  
+      /* Modules */
+      "module": "commonjs" /* Specify what module code is generated. */,
+      // "rootDir": "./",                                  /* Specify the root folder within your source files. */
+      // "moduleResolution": "node",                       /* Specify how TypeScript looks up a file from a given module specifier. */
+      "baseUrl": "./" /* Specify the base directory to resolve non-relative module names. */,
+      "paths": {
+        "@/*": ["src/*"]
+        /* Specify a set of entries that re-map imports to additional lookup locations. */
+      } /* Specify a set of entries that re-map imports to additional lookup locations. */,
+      // "rootDirs": [],                                   /* Allow multiple folders to be treated as one when resolving modules. */
+      // "typeRoots": [],                                  /* Specify multiple folders that act like './node_modules/@types'. */
+      // "types": [],                                      /* Specify type package names to be included without being referenced in a source file. */
+      // "allowUmdGlobalAccess": true,                     /* Allow accessing UMD globals from modules. */
+      // "moduleSuffixes": [],                             /* List of file name suffixes to search when resolving a module. */
+      // "resolveJsonModule": true,                        /* Enable importing .json files. */
+      // "noResolve": true,                                /* Disallow 'import's, 'require's or '<reference>'s from expanding the number of files TypeScript should add to a project. */
+  
+      /* JavaScript Support */
+      // "allowJs": true,                                  /* Allow JavaScript files to be a part of your program. Use the 'checkJS' option to get errors from these files. */
+      // "checkJs": true,                                  /* Enable error reporting in type-checked JavaScript files. */
+      // "maxNodeModuleJsDepth": 1,                        /* Specify the maximum folder depth used for checking JavaScript files from 'node_modules'. Only applicable with 'allowJs'. */
+  
+      /* Emit */
+      // "declaration": true,                              /* Generate .d.ts files from TypeScript and JavaScript files in your project. */
+      // "declarationMap": true,                           /* Create sourcemaps for d.ts files. */
+      // "emitDeclarationOnly": true,                      /* Only output d.ts files and not JavaScript files. */
+      // "sourceMap": true,                                /* Create source map files for emitted JavaScript files. */
+      // "outFile": "./",                                  /* Specify a file that bundles all outputs into one JavaScript file. If 'declaration' is true, also designates a file that bundles all .d.ts output. */
+      "outDir": "./build",                                   /* Specify an output folder for all emitted files. */
+      // "removeComments": true,                           /* Disable emitting comments. */
+      // "noEmit": true,                                   /* Disable emitting files from a compilation. */
+      // "importHelpers": true,                            /* Allow importing helper functions from tslib once per project, instead of including them per-file. */
+      // "importsNotUsedAsValues": "remove",               /* Specify emit/checking behavior for imports that are only used for types. */
+      // "downlevelIteration": true,                       /* Emit more compliant, but verbose and less performant JavaScript for iteration. */
+      // "sourceRoot": "",                                 /* Specify the root path for debuggers to find the reference source code. */
+      // "mapRoot": "",                                    /* Specify the location where debugger should locate map files instead of generated locations. */
+      // "inlineSourceMap": true,                          /* Include sourcemap files inside the emitted JavaScript. */
+      // "inlineSources": true,                            /* Include source code in the sourcemaps inside the emitted JavaScript. */
+      // "emitBOM": true,                                  /* Emit a UTF-8 Byte Order Mark (BOM) in the beginning of output files. */
+      // "newLine": "crlf",                                /* Set the newline character for emitting files. */
+      // "stripInternal": true,                            /* Disable emitting declarations that have '@internal' in their JSDoc comments. */
+      // "noEmitHelpers": true,                            /* Disable generating custom helper functions like '__extends' in compiled output. */
+      // "noEmitOnError": true,                            /* Disable emitting files if any type checking errors are reported. */
+      // "preserveConstEnums": true,                       /* Disable erasing 'const enum' declarations in generated code. */
+      // "declarationDir": "./",                           /* Specify the output directory for generated declaration files. */
+      // "preserveValueImports": true,                     /* Preserve unused imported values in the JavaScript output that would otherwise be removed. */
+  
+      /* Interop Constraints */
+      // "isolatedModules": true,                          /* Ensure that each file can be safely transpiled without relying on other imports. */
+      // "allowSyntheticDefaultImports": true,             /* Allow 'import x from y' when a module doesn't have a default export. */
+      "esModuleInterop": true /* Emit additional JavaScript to ease support for importing CommonJS modules. This enables 'allowSyntheticDefaultImports' for type compatibility. */,
+      // "preserveSymlinks": true,                         /* Disable resolving symlinks to their realpath. This correlates to the same flag in node. */
+      "forceConsistentCasingInFileNames": true /* Ensure that casing is correct in imports. */,
+  
+      /* Type Checking */
+      "strict": true /* Enable all strict type-checking options. */,
+      // "noImplicitAny": true,                            /* Enable error reporting for expressions and declarations with an implied 'any' type. */
+      // "strictNullChecks": true,                         /* When type checking, take into account 'null' and 'undefined'. */
+      // "strictFunctionTypes": true,                      /* When assigning functions, check to ensure parameters and the return values are subtype-compatible. */
+      // "strictBindCallApply": true,                      /* Check that the arguments for 'bind', 'call', and 'apply' methods match the original function. */
+      // "strictPropertyInitialization": true,             /* Check for class properties that are declared but not set in the constructor. */
+      // "noImplicitThis": true,                           /* Enable error reporting when 'this' is given the type 'any'. */
+      // "useUnknownInCatchVariables": true,               /* Default catch clause variables as 'unknown' instead of 'any'. */
+      // "alwaysStrict": true,                             /* Ensure 'use strict' is always emitted. */
+      // "noUnusedLocals": true,                           /* Enable error reporting when local variables aren't read. */
+      // "noUnusedParameters": true,                       /* Raise an error when a function parameter isn't read. */
+      // "exactOptionalPropertyTypes": true,               /* Interpret optional property types as written, rather than adding 'undefined'. */
+      // "noImplicitReturns": true,                        /* Enable error reporting for codepaths that do not explicitly return in a function. */
+      // "noFallthroughCasesInSwitch": true,               /* Enable error reporting for fallthrough cases in switch statements. */
+      // "noUncheckedIndexedAccess": true,                 /* Add 'undefined' to a type when accessed using an index. */
+      // "noImplicitOverride": true,                       /* Ensure overriding members in derived classes are marked with an override modifier. */
+      // "noPropertyAccessFromIndexSignature": true,       /* Enforces using indexed accessors for keys declared using an indexed type. */
+      // "allowUnusedLabels": true,                        /* Disable error reporting for unused labels. */
+      // "allowUnreachableCode": true,                     /* Disable error reporting for unreachable code. */
+  
+      /* Completeness */
+      // "skipDefaultLibCheck": true,                      /* Skip type checking .d.ts files that are included with TypeScript. */
+      "skipLibCheck": true /* Skip type checking all .d.ts files. */
+    }
+  }
+</file>
+
+</files>
